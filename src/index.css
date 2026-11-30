@@ -1,0 +1,15 @@
+:root {
+  --wbTitle_Container__width: 350px;
+}
+
+body {
+  margin: 0;
+}
+
+
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  touch-action: manipulation;
+}
