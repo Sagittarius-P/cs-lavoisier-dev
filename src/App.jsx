@@ -1,12 +1,14 @@
-import { useState } from "react";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import "./index.css";
-import TopHeader from "./topHeader/topHeader.jsx";
+import Home from "./views/Home.jsx";
 
 function App() {
   return (
-    <>
-      <TopHeader></TopHeader>
-    </>
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<Home></Home>}></Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

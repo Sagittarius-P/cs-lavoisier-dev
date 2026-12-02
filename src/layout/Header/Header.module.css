@@ -1,0 +1,240 @@
+/* HEADER ROOT */
+
+:root {
+    --LeftSide_Links_txt-decoration-margin: 15px;
+    --RightSide_Links_txt-decoration-margin: 15px;
+}
+
+
+/* HEADER */
+
+.Header_Container {
+    position: static;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100vw;
+    height: 12.5em;
+}
+
+/* LeftSide_Links */
+
+
+
+.LeftSide_Links_Container ul {
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+}
+
+.LeftSide_Links_Wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px clamp(15px, 1.5vw, 30px);
+    height: 150px;
+    border-bottom: 2px solid #555555;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.LeftSide_Links_Wrapper::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    height: 10%;
+    transform: translateY(calc(var(--LeftSide_Links_txt-decoration-margin) / 2 * -1));
+    width: 2px;
+    background: #55555530;
+    border-radius: 999px;
+}
+
+.LeftSide_Links_Wrapper:first-child::before {
+    height: 0;
+    width: 0;
+}
+
+.LeftSide_Links {
+    position: relative;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: clamp(1rem, 1.5vw, 1.3rem);
+    color: #000000;
+    padding-bottom: var(--LeftSide_Links_txt-decoration-margin);
+}
+
+.LeftSide_Links::after {
+    position: absolute;
+    content: "";
+    background: var(--color-medium-brown);
+    border-radius: 999px;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-in-out;
+}
+
+.LeftSide_Links_Wrapper:hover .LeftSide_Links::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* Title */
+
+.Title_Container {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: var(--wbTitle_Container__width);
+    background-color: #ffffff;
+    gap: 100px;
+}
+
+#lavoisier_RL_Icon {
+    position: relative;
+    z-index: 1;
+    width: var(--width);
+    height: 100px;
+    cursor: pointer;
+    overflow: visible;
+    animation: appear-effect 0.6s ease-out forwards;
+}
+
+#Title {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 120px;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-weight: lighter;
+}
+
+#Title::before {
+    position: absolute;
+    content: "";
+    left: -50px;
+    width: 3px;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--color-medium-brown);
+}
+
+#Title_smtcs {
+    position: absolute;
+    bottom: -1rem;
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    font-size: 1.25rem;
+    opacity: 0.3;
+}
+
+@keyframes appear-effect {
+    from {
+        opacity: 0.2;
+        transform: scale(0.8) translate(-5px);
+    } to {
+        opacity: 1;
+        transform: scale(1) translateX(5px);
+    }
+}
+
+
+/* RightSide_Links */
+
+
+.RightSide_Links_Container ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    list-style-type: none;
+}
+
+.RightSide_Links_Wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px clamp(10px, 1.5vw, 30px);
+    height: 150px;
+    border-bottom: 2px solid #555555;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.RightSide_Links_Wrapper::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    height: 10%;
+    transform: translateY(calc(var(--RightSide_Links_txt-decoration-margin) / 2 * -1));
+    width: 2px;
+    background: #55555530;
+    border-radius: 999px;
+}
+
+.RightSide_Links_Wrapper:first-child::before {
+    height: 0;
+    width: 0;
+}
+
+
+.RightSide_Links {
+    position: relative;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: clamp(0.2rem, 1.5vw, 1.3rem);
+    color: #000000;
+    padding-bottom: 15px;
+}
+
+.RightSide_Links::after {
+    position: absolute;
+    content: "";
+    background: var(--color-medium-brown);
+    border-radius: 999px;
+    Right: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s ease-in-out;
+}
+
+.RightSide_Links_Wrapper:hover .RightSide_Links::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+}
+
+/* MEDIA */
+
+
+@media(max-width:768px) {
+    .Header_Container {
+        gap: 100px;
+    }
+
+    #Title {
+        display: none;
+    }
+
+    .Title_Container {
+        width: unset;
+        pointer-events: none;
+    }
+        
+    #Title_smtcs {
+        display: none;
+    }
+
+    #lavoisier_RL_Icon {
+        position: relative;
+        animation: none;
+    }
+}

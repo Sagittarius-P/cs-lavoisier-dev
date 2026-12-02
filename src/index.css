@@ -1,9 +1,23 @@
 :root {
   --wbTitle_Container__width: 350px;
+
+  --color-medium-brown: #853c00;
 }
 
 body {
   margin: 0;
+}
+
+::selection {
+  background: var(--color-medium-brown);
+  color: #ffffff;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 5px var(--color-medium-brown);
+  border-radius: 8px;
 }
 
 
