@@ -1,6 +1,6 @@
 import React from 'react';
 import styles from "./Header.module.css";
-import lavoisier_NoBg from "../../assets/lavoisier-no_bg.png";
+import lavoisier_NoBg from "../../assets/imgs/lavoisier-no-bg.png";
 import "../../index.css"
 
 

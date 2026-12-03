@@ -1,13 +1,12 @@
-import React from 'react';
 import styles from "./Header.module.css";
 import LeftSide_Links from "./LeftSide_Links.jsx";
 import Title from "./Title.jsx";
 import RightSide_Links from "./RightSide_Links.jsx";
 import PrimaryBtn from "../../components/UI/PrimaryBtn/PrimaryBtn.jsx";
 
-import useMediaQuery from '../../hooks/useMediaQuery.js';
+import useMediaQuery from '../../hooks/useMediaQuery.jsx';
 
-import account_icon from "../..//assets/account-person_icon.svg";
+import account_icon from "../../assets/icons/account-person.svg";
 
 export default function Header() {
     const Desktop = useMediaQuery(1150);
