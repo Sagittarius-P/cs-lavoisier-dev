@@ -1,13 +1,13 @@
-import React from "react";
+import { Link } from 'react-router-dom';
 import styles from "./Header.module.css";
 import "../../index.css";
 
 
-export default function LeftSide_Links() {
+export default function LeftSide_Links( {onHoverChange} ) {
     const links = [
-        {label: 'Présentation', href: '#presentation'},
-        {label: 'Inscription', href: '#inscription'},
-        {label: 'Galerie', href: '#galerie'}
+        {label: 'Présentation', href: '/presentation'},
+        {label: 'Inscription', href: '/inscription'},
+        {label: 'Galerie', href: '/galerie'}
     ];
 
     const wrapperClassName = styles.LeftSide_Links_Wrapper;
@@ -19,9 +19,12 @@ export default function LeftSide_Links() {
                 {links.map((link, idx) => {
                     return (
                         <li key={idx}>
-                            <a className={wrapperClassName} href={link.href}>
+                            <Link className={wrapperClassName}
+                                  to={link.href}
+                                  onMouseEnter={() => onHoverChange(true)}
+                                  onMouseLeave={() => onHoverChange(false)}>
                                 <span className={labelsClassName}>{link.label}</span>
-                            </a>
+                            </Link>
                         </li>
                     )
                 })}

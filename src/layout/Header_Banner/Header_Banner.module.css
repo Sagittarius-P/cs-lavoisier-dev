@@ -2,9 +2,18 @@
     position: relative;
     width: 85%;
     height: calc(100vh - (12.5em + 20px));
+    background-size: 100% 100%;
+    background-position: center;
+    animation: test 10s linear infinite alternate;
 }
 
-#Header_Banner_Img::before {
+@keyframes test {
+    to {
+        background-size: 125% 125%;
+    }
+}
+
+#Header_Banner_Img.hasBanner::before {
     position: absolute;
     content: '';
     inset: 0;
@@ -13,9 +22,8 @@
 
 .Header_Banner_Content {
     position: absolute;
-    top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
+    transform: translateX(-50%);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -23,9 +31,7 @@
     user-select: text;
 }
 
-#Header_Banner_WelcomeMsg {
-    position: relative;
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: clamp(20px, 3vw, 45px);
+.Header_Banner_Content.hasBanner {
+    top: 50%;
+    transform: translate(-50%, -50%);
 }

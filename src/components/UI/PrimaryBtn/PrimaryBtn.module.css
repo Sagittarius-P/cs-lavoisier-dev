@@ -1,18 +1,16 @@
 #PrimaryBtn {
     position: relative;
-    margin-left: 15px;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: center;
     gap: 10px;
+    text-decoration: none;
     font-size: 1.1em;
     font-family: Arial, Helvetica, sans-serif;
     border: none;
     color: #ffffff;
     background: var(--color-medium-brown);
-    width: 160px;
-    height: 60px;
     border-radius: 999px;
     cursor: pointer;
     transition: 0.2s ease;
